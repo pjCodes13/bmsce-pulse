@@ -1,0 +1,19 @@
+# secrets and accounts
+.env
+.env.*
+!.env.example
+data/
+*.local.md
+.demo-credentials*
+*.key
+*.pem
+.vercel/
+# built or local only
+node_modules/
+site-bundle.js
+public/
+.claude/
+*.log
+# reports hold names and USNs
+*.docx
+*.pdf
