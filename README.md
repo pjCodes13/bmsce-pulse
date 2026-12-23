@@ -4,7 +4,6 @@
 
 **Live:** https://bmsce-pulse.vercel.app
 
-> Being published in parts this week. Until the last part lands, the code here won't run on its own.
 
 ## The project
 
