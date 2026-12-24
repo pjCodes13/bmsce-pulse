@@ -1,0 +1,8 @@
+{
+  "name": "bmsce-pulse",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CGPA, attendance and SEE planner for BMSCE students",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=20" }
+}
