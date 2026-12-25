@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BMSCE Pulse · CGPA, attendance and SEE targets for BMSCE students</title>
+  <meta name="description" content="A grade and attendance planner for B.E. students at BMS College of Engineering. CGPA calculator on BMSCE grade points, an 85% attendance bunk budget, and the SEE score each grade needs.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="BMSCE Pulse · Know your CGPA before the results do">
+  <meta property="og:description" content="CGPA calculator, attendance bunk budget and SEE targets on BMSCE's rules. Free for BMSCE students.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="assets/css/pulse.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" }, "integrity": { "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js": "sha384-GY5FqjttLCFRt/McQbyaVdCk2O1IQtOeX8Py6NfD89BIAsIyJFRl4UgSXrk2vXAk" } }</script>
+  <script>try{var s=JSON.parse(localStorage.getItem('bmsce-pulse:prefs'));if(s&&s.theme)document.documentElement.dataset.theme=s.theme;}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav glass" data-nav>
+    <a class="brand" href="home.html" aria-label="BMSCE Pulse, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+      <span translate="no">Pulse <small>for BMSCE</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#what-if">SEE targets</a></li>
+        <li><a href="#attendance">Attendance</a></li>
+        <li><a href="#rules">Rules</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="btn btn-sm btn-icon btn-quiet nav-search" data-open-palette aria-label="Search courses and tools" data-icon="search" data-icon-class="icon-16"></button>
+      <a class="btn btn-sm btn-ghost nav-signin" href="login.html#signin" data-signin-link>Sign in</a>
+      <a class="btn btn-sm btn-primary" href="app.html">Open my dashboard</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: type-led headline over the SGPA dot-matrix billboard (the page's one effect) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-gl" data-hero-gl aria-hidden="true"></canvas>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title grad-text" data-enter="1">Know your CGPA before the results do.</h1>
+          <p class="hero-lede" data-enter="2">A grade and attendance planner for B.E. students at BMS College of Engineering. Put in your CIE marks and attendance, and Pulse tells you which class you can’t skip and the SEE score each grade needs.</p>
+          <div class="hero-actions" data-enter="3">
+            <a class="btn btn-primary" href="login.html" data-hero-cta>Create your account</a>
+            <a class="btn btn-ghost" href="#calculator">Calculate my CGPA</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-foot" data-enter="4">
+        <div class="board-top">
+          <p class="meta">Each column is a semester’s SGPA · drag to turn it</p>
+          <p class="meta board-readout" data-readout aria-live="polite">Sign in and your own semesters light up here</p>
+        </div>
+        <ol class="board-labels" data-board-labels aria-label="SGPA by semester"></ol>
+      </div>
+    </section>
+
+    <!-- CGPA calculator: the working tool, so the main job is done right here -->
+    <section class="sec" id="calculator" aria-labelledby="calc-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="calc-title">CGPA calculator, on BMSCE grade points</h2>
+          <p>Add each semester’s SGPA and credits. CGPA and percentage update as you type, and a target tells you the SGPA you need from here. Sign in and it’s saved to your account.</p>
+        </div>
+        <div class="tile calc-tile spot" data-calc data-reveal="120"></div>
+      </div>
+    </section>
+
+    <!-- What-if: the product's own UI, live -->
+    <section class="sec sec-tint" id="what-if" aria-labelledby="whatif-title">
+      <div class="wrap whatif">
+        <div class="sec-head whatif-head" data-reveal>
+          <h2 id="whatif-title">Drag the SEE score. Watch the grade change.</h2>
+          <p>Put in your CIE marks. Pulse works out the SEE score, out of 100, that each grade needs, and what the whole semester adds up to.</p>
+        </div>
+        <div class="frame" data-reveal="120" aria-label="Your courses, what-if">
+          <div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span><p class="meta" data-frame-title>What-if</p></div>
+          <div class="frame-body">
+            <div class="wi-list" data-whatif></div>
+            <div class="wi-sum">
+              <div>
+                <p class="meta">Projected SGPA</p>
+                <p class="wi-big num" data-wi-sgpa>–</p>
+                <p class="wi-delta" data-wi-delta></p>
+              </div>
+              <div>
+                <p class="meta" data-wi-target-label>Minimum SEE for each grade</p>
+                <ul class="wi-targets" data-wi-targets></ul>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" data-hold data-hold-hint="Press and hold to clear your expected scores" data-wi-reset>Hold to clear what-if</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attendance: one dot per class held -->
+    <section class="sec" id="attendance" aria-labelledby="att-title">
+      <div class="wrap att">
+        <div class="sec-head" data-reveal>
+          <h2 id="att-title">Know how many classes you can still miss</h2>
+          <p>Every course needs 85% attendance, counted on its own. Fall under it and the course is marked DX: you can’t sit its SEE. Pulse turns your count into a plain number. Miss this many more, or attend this many in a row.</p>
+        </div>
+        <ul class="att-list" data-att data-reveal="120"></ul>
+      </div>
+    </section>
+
+    <!-- How it works: a real three-step sequence -->
+    <section class="sec sec-tint" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="how-title">Three steps, once a semester</h2>
+        </div>
+        <ol class="steps">
+          <li data-reveal="0">
+            <span class="step-n num" aria-hidden="true">1</span>
+            <h3>Add your courses</h3>
+            <p>Codes, credits and the CIE parts your teachers announce, then your timetable. You do this once.</p>
+          </li>
+          <li data-reveal="120">
+            <span class="step-n num" aria-hidden="true">2</span>
+            <h3>Log classes and CIE marks</h3>
+            <p>Hold to mark present after each class, or paste your attendance table from the college portal. Type marks in as tests come back.</p>
+            <button type="button" class="btn btn-sm btn-ghost step-try" data-hold data-hold-hint="Keep holding, it takes under a second" data-demo-hold>Try it: hold to mark present</button>
+          </li>
+          <li data-reveal="240">
+            <span class="step-n num" aria-hidden="true">3</span>
+            <h3>Read what to do next</h3>
+            <p>The dashboard opens on a short list: the class you can’t skip, the paper that’s closest, the marks that would lift a grade. When results come, finish the semester and it joins your CGPA.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Rules: honest provenance instead of testimonials -->
+    <section class="sec" id="rules" aria-labelledby="rules-title">
+      <div class="wrap rules">
+        <div class="sec-head" data-reveal>
+          <h2 id="rules-title">The rules behind every number</h2>
+          <p>Each value lives in one settings file. If your batch’s rule book says something different, change it in Settings and every grade, target and bunk budget follows.</p>
+          <p class="sec-note">The same grading applies to every B.E. branch, from Civil and Mechanical to Computer Science and AI and Machine Learning.</p>
+        </div>
+        <div class="table-wrap" data-reveal="120">
+          <table class="table rules-table">
+            <caption class="sr-only">Academic rules Pulse uses, and how sure we are of each</caption>
+            <thead><tr><th scope="col">Rule</th><th scope="col">Value used</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">CIE and SEE weight</th><td>They count equally</td><td><span class="pill-tag is-ok"><span class="dot"></span>Confirmed</span> <a href="https://bmsce.ac.in/RulesAndRegulations/ug_-academic_rules_and_regulations_2017.pdf" rel="noopener">UG regulations</a></td></tr>
+              <tr><th scope="row">Grade bands</th><td class="num">O&nbsp;90 · A+&nbsp;80 · A&nbsp;70 · B+&nbsp;60 · B&nbsp;55 · C&nbsp;50 · P&nbsp;40</td><td><span class="pill-tag is-ok"><span class="dot"></span>Confirmed</span> <a href="https://bmsce.ac.in/notifications/Rules_and_Regulations_2026-27_Admitted_for_UG_programmes.pdf" rel="noopener">2026 regulations</a></td></tr>
+              <tr><th scope="row">Percentage</th><td>BMSCE’s own conversion, not VTU’s</td><td><span class="pill-tag is-ok"><span class="dot"></span>Confirmed</span> 2026 regulations</td></tr>
+              <tr><th scope="row">Result codes</th><td>DX for attendance or CIE shortage; AB, F, I, X</td><td><span class="pill-tag is-ok"><span class="dot"></span>Confirmed</span> 2026 regulations</td></tr>
+              <tr><th scope="row">Minimum attendance</th><td class="num">85% per course</td><td><span class="pill-tag"><span class="dot"></span>Check your batch</span></td></tr>
+              <tr><th scope="row">CIE to sit SEE</th><td class="num">40% theory · 50% lab</td><td><span class="pill-tag"><span class="dot"></span>Check your batch</span></td></tr>
+              <tr><th scope="row">SEE pass mark</th><td class="num">35 of 100</td><td><span class="pill-tag"><span class="dot"></span>Check your batch</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec sec-tint" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <div class="sec-head" data-reveal>
+          <h2 id="faq-title">Questions students ask first</h2>
+        </div>
+        <div class="faq-list" data-reveal="120">
+          <details>
+            <summary>Is this an official BMSCE app?</summary>
+            <p>No. Pulse is an independent student project. It follows the published regulations, but your grade card and the college portal are the record. If they disagree with Pulse, they are right.</p>
+          </details>
+          <details>
+            <summary>Where is my data stored?</summary>
+            <p>In your Pulse account, so it follows you to any device you sign in on. Your password is stored only as a salted hash, and nobody else can read your marks. If you’re signed out, Pulse keeps nothing.</p>
+          </details>
+          <details>
+            <summary>Which percentage does Pulse show?</summary>
+            <p>The one BMSCE’s own regulations use, which differs from VTU’s. If a form asks for the VTU conversion, change it in Settings.</p>
+          </details>
+          <details>
+            <summary>How does Pulse know the SEE score I need?</summary>
+            <p>It combines your CIE marks with BMSCE’s grade bands and SEE pass mark, and shows the lowest SEE score that reaches each grade. You never have to do the maths.</p>
+          </details>
+          <details>
+            <summary>I joined through lateral entry. Does anything change?</summary>
+            <p>Your AICTE activity points target drops from 100 to 75, and your CGPA starts from semester 3. Set your entry type in Settings.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-close">
+        <p class="foot-line">See your semester before results day.</p>
+        <a class="btn btn-primary" href="app.html">Open my dashboard</a>
+      </div>
+      <div class="foot-grid">
+        <div>
+          <p class="brand" translate="no"><span class="brand-mark" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span> Pulse <small>for BMSCE</small></p>
+          <p class="foot-note">An independent student project, not run by or affiliated with B.M.S. College of Engineering, Bull Temple Road, Basavanagudi, Bengaluru.</p>
+        </div>
+        <ul class="foot-links">
+          <li><a href="app.html">Dashboard</a></li>
+          <li><a href="app.html#/planner">Planner</a></li>
+          <li><a href="#calculator">CGPA calculator</a></li>
+          <li><a href="#rules">Rules</a></li>
+          <li><a href="app.html#/attendance">Attendance</a></li>
+          <li><a href="teacher.html">For teachers</a></li>
+        </ul>
+      </div>
+      <p class="meta foot-credit">Icons from Lucide · Set in Geist</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/rules.js"></script>
+  <script src="assets/js/plan.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/calc.js"></script>
+  <script src="assets/js/landing.js"></script>
+  <script type="module" src="assets/js/hero3d.js"></script>
+</body>
+</html>
