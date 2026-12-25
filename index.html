@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BMSCE Pulse</title>
+  <meta name="description" content="CGPA, attendance and SEE targets for B.E. students at BMS College of Engineering.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="BMSCE Pulse · Know your CGPA before the results do">
+  <meta property="og:description" content="CGPA calculator, attendance bunk budget and SEE targets on BMSCE's rules.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="assets/css/pulse.css">
+  <link rel="stylesheet" href="assets/css/intro.css">
+  <link rel="prefetch" href="home.html">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" }, "integrity": { "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js": "sha384-GY5FqjttLCFRt/McQbyaVdCk2O1IQtOeX8Py6NfD89BIAsIyJFRl4UgSXrk2vXAk" } }</script>
+</head>
+<body class="intro-body">
+  <a class="skip-intro" href="home.html">Skip intro</a>
+
+  <canvas class="intro-gl" data-gl aria-hidden="true"></canvas>
+  <div class="intro-fallback" aria-hidden="true"></div>
+  <div class="intro-vignette" aria-hidden="true"></div>
+
+  <main class="intro" role="dialog" aria-labelledby="intro-title" aria-describedby="intro-how">
+    <p class="intro-meta mono" data-i="1">For B.E. students at B.M.S. College of Engineering</p>
+    <h1 id="intro-title" class="intro-title" aria-label="Pulse">
+      <span class="word" aria-hidden="true"><span>P</span><span>u</span><span>l</span><span>s</span><span>e</span></span>
+    </h1>
+    <p class="intro-tag" data-i="2">Know your CGPA before the results do.</p>
+
+    <div class="intro-cta" data-i="3">
+      <div class="hold-wrap">
+        <glass-hold data-enter-hold label="Hold to continue"></glass-hold>
+        <p class="sr-only" id="intro-how">Press and hold the button, or hold the space bar, to enter.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="intro-curtain" aria-hidden="true"></div>
+
+  <script type="module" src="assets/js/glass-hold.js"></script>
+  <script type="module" src="assets/js/intro.js"></script>
+</body>
+</html>
