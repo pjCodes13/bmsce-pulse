@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teachers · BMSCE Pulse</title>
+  <meta name="description" content="For BMSCE teachers and proctors: see attendance and CIE standing for students who chose to share it with you.">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="assets/css/pulse.css">
+  <link rel="stylesheet" href="assets/css/teacher.css">
+  <script>try{var s=JSON.parse(localStorage.getItem('bmsce-pulse:prefs'));if(s&&s.theme)document.documentElement.dataset.theme=s.theme;}catch(e){}</script>
+</head>
+<body class="tp">
+  <a class="skip" href="#tp-main">Skip to content</a>
+  <header class="tp-top">
+    <a class="brand" href="home.html" aria-label="BMSCE Pulse, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+      <span translate="no">Pulse <small>for teachers</small></span>
+    </a>
+    <div class="tp-who" data-who></div>
+  </header>
+  <main id="tp-main" class="tp-main" data-main>
+    <div class="loading" role="status"><span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>Checking who’s signed in…</div>
+  </main>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/teacher.js"></script>
+</body>
+</html>
