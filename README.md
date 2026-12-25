@@ -4,6 +4,9 @@
 
 **Live:** https://bmsce-pulse.vercel.app
 
+![Attendance page with made-up data](docs/attendance.png)
+
+![Dashboard with made-up data](docs/dashboard.png)
 
 ## The project
 
