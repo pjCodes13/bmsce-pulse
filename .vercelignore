@@ -1,0 +1,14 @@
+data/
+.env
+.env.*
+!.env.example
+.demo-credentials.local.md
+.claude/
+node_modules/
+public/
+scripts/signup.mjs
+scripts/seed-demo.mjs
+*.local.md
+tests/
+*.docx
+*.pdf
