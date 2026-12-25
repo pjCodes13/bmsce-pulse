@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sign in · BMSCE Pulse</title>
+  <meta name="description" content="Create your Pulse account with your USN, or sign in to see your saved semester.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="assets/css/pulse.css">
+  <link rel="stylesheet" href="assets/css/login.css">
+  <script>try{var s=JSON.parse(localStorage.getItem('bmsce-pulse:prefs'));if(s&&s.theme)document.documentElement.dataset.theme=s.theme;}catch(e){}</script>
+</head>
+<body class="auth">
+  <a class="skip" href="#auth">Skip to the form</a>
+  <div class="auth-dots" aria-hidden="true"></div>
+
+  <header class="auth-top">
+    <a class="brand" href="home.html" aria-label="BMSCE Pulse, home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+      <span translate="no">Pulse <small>for BMSCE</small></span>
+    </a>
+    <a class="btn btn-sm btn-ghost" href="home.html#calculator">Try it signed out</a>
+  </header>
+
+  <main class="auth-main" id="auth">
+    <h1 class="sr-only">Your BMSCE Pulse account</h1>
+    <div class="auth-card tile" data-reveal>
+      <div class="auth-google" data-google hidden>
+        <a class="btn btn-primary g-btn" href="/auth/google"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M21.35 11.1H12v2.98h5.35c-.23 1.4-1.66 4.1-5.35 4.1-3.22 0-5.85-2.67-5.85-5.96S8.78 6.26 12 6.26c1.83 0 3.06.78 3.76 1.45l2.56-2.47C16.7 3.72 14.56 2.8 12 2.8 6.92 2.8 2.8 6.92 2.8 12s4.12 9.2 9.2 9.2c5.31 0 8.83-3.73 8.83-8.99 0-.6-.07-1.06-.15-1.51z"/></svg>Continue with Google</a>
+        <p class="auth-fine">Use your @bmsce.ac.in college account. Other Google accounts are turned away.</p>
+        <p class="auth-or"><span>or use your USN</span></p>
+      </div>
+      <div class="seg auth-seg" role="tablist" aria-label="Sign in or create an account">
+        <button type="button" role="tab" id="tab-up" aria-selected="true" aria-controls="form-up">Create account</button>
+        <button type="button" role="tab" id="tab-in" aria-selected="false" aria-controls="form-in">Sign in</button>
+      </div>
+
+      <!-- Sign up: two short steps -->
+      <form class="auth-form" id="form-up" role="tabpanel" aria-labelledby="tab-up" novalidate data-signup>
+        <fieldset class="auth-step">
+          <legend class="auth-h">Make Pulse yours</legend>
+          <p class="auth-sub">Three things to start. Next, Pulse asks for your branch, courses and marks, so everything you see is yours.</p>
+          <label class="field"><span>Name</span><input class="input input-text" name="name" autocomplete="name" required maxlength="60"><span class="field-error" data-err="name" hidden></span></label>
+          <label class="field"><span>USN</span><input class="input" name="usn" autocomplete="username" required spellcheck="false" autocapitalize="characters" maxlength="12" placeholder="As on your ID card"><span class="field-error" data-err="usn" hidden></span></label>
+          <label class="field"><span>Password</span><span class="pw-wrap"><input class="input input-text" type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters…"><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="pw-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="pw-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button></span><span class="field-error" data-err="password" hidden></span></label>
+          <div class="auth-recovery">
+            <p class="auth-rec-h">If you forget your password</p>
+            <p class="auth-fine">Pulse doesn’t send reset emails. Pick a question only you can answer, and you can reset your password with the answer.</p>
+            <label class="field"><span>Security question</span><select class="input input-text" name="recoveryQuestion" required><option value="">Choose a question…</option><option value="school">What was the name of your first school?</option><option value="pet">What was the name of your first pet?</option><option value="friend">What is your childhood best friend’s first name?</option><option value="street">What was the name of the street you grew up on?</option><option value="phone">What was the first phone you owned?</option><option value="dish">What dish did your family cook for festivals?</option><option value="custom">Write my own question</option></select></label>
+            <label class="field" data-custom-q hidden><span>Your question</span><input class="input input-text" name="recoveryCustom" maxlength="140" autocomplete="off"><span class="auth-fine">Anyone who types your USN on the reset page can see this question, so keep anything private out of it. Only the answer stays secret.</span></label>
+            <label class="field"><span>Your answer</span><input class="input input-text" name="recoveryAnswer" maxlength="100" autocomplete="off" spellcheck="false" placeholder="Not case-sensitive…"><span class="field-error" data-err="recovery" hidden></span></label>
+          </div>
+          <p class="auth-err" data-form-err role="alert" hidden></p>
+          <div class="auth-hold">
+            <glass-hold data-create-hold label="Hold to sign up"></glass-hold>
+          </div>
+          <button type="submit" class="btn btn-quiet auth-next">Create account</button>
+          <p class="auth-fine">Hold the glass button, or press Create account. Your password is stored only as a salted hash.</p>
+        </fieldset>
+      </form>
+
+      <!-- Sign in -->
+      <form class="auth-form" id="form-in" role="tabpanel" aria-labelledby="tab-in" novalidate data-signin hidden>
+        <h2 class="auth-h">Welcome back</h2>
+        <p class="auth-sub">Sign in with your USN to load your saved semester.</p>
+        <label class="field"><span>USN</span><input class="input" name="usn" autocomplete="username" required spellcheck="false" autocapitalize="characters" placeholder="As on your ID card"></label>
+        <label class="field"><span>Password</span><span class="pw-wrap"><input class="input input-text" type="password" name="password" autocomplete="current-password" required><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="pw-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="pw-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button></span></label>
+        <p class="auth-err" data-in-err role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary auth-next">Sign in</button>
+        <button type="button" class="auth-link" data-forgot>Forgot your password?</button>
+      </form>
+
+      <!-- Forgot password: USN, then the security question -->
+      <form class="auth-form" id="form-reset" novalidate data-reset hidden>
+        <h2 class="auth-h">Reset your password</h2>
+        <p class="auth-sub" data-reset-sub>Enter your USN and Pulse shows the security question you picked.</p>
+        <label class="field"><span>USN</span><input class="input" name="usn" autocomplete="username" required spellcheck="false" autocapitalize="characters" maxlength="12" placeholder="As on your ID card"></label>
+        <div class="auth-step" data-reset-step2 hidden>
+          <p class="auth-question" data-question></p>
+          <label class="field"><span>Your answer</span><input class="input input-text" name="answer" maxlength="100" autocomplete="off" spellcheck="false"></label>
+          <label class="field"><span>New password</span><span class="pw-wrap"><input class="input input-text" type="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters…"><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="pw-eye" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="pw-eye-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button></span></label>
+        </div>
+        <p class="auth-err" data-reset-err role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary auth-next" data-reset-btn>Show my question</button>
+        <button type="button" class="auth-link" data-back-signin>Back to sign in</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="assets/js/rules.js"></script>
+  <script src="assets/js/plan.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script type="module" src="assets/js/glass-hold.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>
