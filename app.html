@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Today · BMSCE Pulse</title>
+  <meta name="description" content="Your semester at a glance: attendance bunk budget, CIE eligibility, SEE targets, CGPA and deadlines, on BMSCE's rules.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="assets/css/pulse.css">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script>try{var s=JSON.parse(localStorage.getItem('bmsce-pulse:prefs'));if(s&&s.theme)document.documentElement.dataset.theme=s.theme;}catch(e){}</script>
+</head>
+<body class="app">
+  <a class="skip" href="#view">Skip to content</a>
+
+  <header class="topbar glass">
+    <a class="brand" href="home.html" aria-label="BMSCE Pulse, home page">
+      <span class="brand-mark" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+      <span translate="no">Pulse</span>
+    </a>
+    <button type="button" class="search-btn" data-open-palette>
+      <span data-icon="search" data-icon-class="icon-16"></span><span class="search-label">Jump to a course, tool or deadline</span><span class="kbd" data-kbd>Ctrl K</span>
+    </button>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm btn-icon btn-quiet" data-theme-btn aria-label="Switch to light appearance"></button>
+      <a class="who" href="#/settings" data-acct aria-label="Account and settings"><span class="who-dot" data-sync-dot></span><span class="who-usn" data-usn></span></a>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Main">
+    <ul>
+      <li><a href="#/" data-nav="today"><span data-icon="grid"></span>Today</a></li>
+      <li><a href="#/attendance" data-nav="attendance"><span data-icon="check"></span>Attendance</a></li>
+      <li><a href="#/courses" data-nav="courses"><span data-icon="book"></span>Courses</a></li>
+      <li><a href="#/calculator" data-nav="calculator"><span data-icon="calculator"></span>CGPA</a></li>
+      <li><a href="#/planner" data-nav="planner"><span data-icon="calendar"></span>Planner</a></li>
+      <li><a href="#/write" data-nav="write"><span data-icon="send"></span>Write to a teacher</a></li>
+      <li><a href="#/settings" data-nav="settings"><span data-icon="sliders"></span>Settings</a></li>
+    </ul>
+    <p class="rail-label">This semester</p>
+    <ul class="rail-courses" data-rail-courses></ul>
+  </nav>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="tabbar glass" aria-label="Main">
+    <a href="#/" data-nav="today"><span data-icon="grid"></span><span>Today</span></a>
+    <a href="#/attendance" data-nav="attendance"><span data-icon="check"></span><span>Attendance</span></a>
+    <a href="#/courses" data-nav="courses"><span data-icon="book"></span><span>Courses</span></a>
+    <a href="#/calculator" data-nav="calculator"><span data-icon="calculator"></span><span>CGPA</span></a>
+    <a href="#/planner" data-nav="planner"><span data-icon="calendar"></span><span>Planner</span></a>
+  </nav>
+
+  <script src="assets/js/rules.js"></script>
+  <script src="assets/js/plan.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/calc.js"></script>
+  <script src="assets/js/view-attendance.js"></script>
+  <script src="assets/js/view-degree.js"></script>
+  <script src="assets/js/view-planner.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
